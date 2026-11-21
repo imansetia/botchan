@@ -1,0 +1,67 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  entry: CollectionEntry<'projects'>;
+  heading?: 'h1' | 'h3'; // h1 on the project's own page
+  linkTitle?: boolean;
+}
+const { entry, heading = 'h3', linkTitle = true } = Astro.props;
+const { title, number, summary, facts, links, image, imageAlt, snippet, caption } = entry.data;
+const Heading = heading;
+const href = `/projects/${entry.id}/`;
+
+// "$ cmd   # note" lines: colour the prompt and the comment (built as a string so <pre> keeps no template indentation).
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const codeHtml = (snippet ?? '')
+  .split('\n')
+  .map((line) => {
+    const [cmd, ...note] = line.replace(/^\$ /, '').split('#');
+    const c = note.length ? `<span class="c">#${esc(note.join('#'))}</span>` : '';
+    return `<span class="p">$</span> ${esc(cmd)}${c}`;
+  })
+  .join('\n');
+---
+
+<article class="work">
+  <figure class="plate">
+    {
+      image ? (
+        <div class="mount">
+          <img src={image} alt={imageAlt ?? ''} loading="lazy" decoding="async" />
+        </div>
+      ) : (
+        <div class="mount code">
+          <pre set:html={codeHtml} />
+        </div>
+      )
+    }
+    {caption && <figcaption>{caption}</figcaption>}
+  </figure>
+  <div>
+    <span class="idx">No. {String(number).padStart(2, '0')}</span>
+    <Heading>{linkTitle ? <a href={href}>{title}</a> : title}</Heading>
+    <p class="lede">{summary}</p>
+    {
+      facts.length > 0 && (
+        <dl class="facts">
+          {facts.map((f) => (
+            <>
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </>
+          ))}
+        </dl>
+      )
+    }
+    {
+      links.length > 0 && (
+        <div class="links">
+          {links.map((l) => (
+            <a href={l.href}>{l.label} ↗</a>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</article>

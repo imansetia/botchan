@@ -1,27 +1,30 @@
 # Credits
 
-Daftar aset yang dipakai situs botchan.tech, sumbernya, dan lisensinya.
+Every image and font on botchan.tech, where it comes from, and its licence. No image on the site is AI-generated.
 
-## Aset buatan sendiri
+## Artworks and scans (`public/art/`)
 
-- Seluruh ilustrasi situs — pulau berlapis kabut tinta di pembuka, dua pinus, punggung
-  buku pada rak katalog, pita merah, panah, dan `public/favicon.svg` — adalah SVG
-  buatan sendiri (November 2026) dengan bahasa cetak tinta yang tenang di atas kertas,
-  diekstrak dari referensi selera Iman (label korek spot-color "ink-dynasty" dan rak
-  media "vasari-vhs-hero" dari motionsites.ai sebagai acuan gaya, digambar ulang
-  dari nol, tanpa aset yang disalin).
-- `public/og.png` (1200×630) — dirender dari halaman sementara `src/pages/og-card.astro`
-  (dipotret dari build produksi via `astro preview`, lalu halamannya dihapus; berkas
-  tetap ada di riwayat git).
+- `hiroshige-iyo-saijo.jpg` — Utagawa Hiroshige, *Iyo Province, Saijō*, from *Views of Famous Places in the Sixty-odd Provinces*, about 1853. The Metropolitan Museum of Art, object 37042, Open Access (CC0). Image DP122138, via its Wikimedia Commons copy.
+- `turner-norham-castle-sunrise.jpg` — J.M.W. Turner, *Norham Castle, Sunrise*, about 1845 (Tate, London). The painting is in the public domain; the image is the Web Gallery of Art reproduction on Wikimedia Commons (WGA23182), marked public domain. Tate's own photographs are not used.
+- `uzurakago-1907-botchan-title.jpg` and `roundel-1907.png` — the 坊っちゃん title page from *Uzurakago* (Natsume Sōseki, Shun'yōdō, January 1907), the novel's first book edition. National Diet Library Digital Collections, pid 885509, Public Domain Mark. The roundel is that page's lettering, cleaned to transparent ink.
+- The Japanese line in the hero (おれには青嶋でたくさんだ。) is from the novel's text at Aozora Bunko (card 752), public domain.
 
-## Aset pihak ketiga
+## Project screenshots (`public/art/work-*.jpg`)
 
-- Font [Shippori Mincho](https://fonts.google.com/specimen/Shippori+Mincho)
-  (Masatoshi Kato + Style Logic) — SIL Open Font License 1.1, di-self-host via
-  `@fontsource/shippori-mincho`.
-- Font [Barlow Semi Condensed](https://fonts.google.com/specimen/Barlow+Semi+Condensed)
-  (Jeremy Tribby) — SIL Open Font License 1.1, di-self-host via
-  `@fontsource/barlow-semi-condensed`.
+- `work-rest-in-tabs.jpg` — captured from the Rest in Tabs extension's own build (graveyard page), November 2026.
+- `work-read-the-rotate.jpg` — captured from the Read the Rotate build, playing the invented demo pack only (no hackathon match data).
 
-Tidak ada aset pihak ketiga lainnya. Render uji Blender dari percobaan redesign
-sebelumnya sudah tidak dipakai sama sekali; aslinya terarsip di branch `redesign-v2`.
+## Fonts
+
+- [Bodoni Moda](https://fonts.google.com/specimen/Bodoni+Moda) — SIL Open Font License 1.1, self-hosted via `@fontsource-variable/bodoni-moda`.
+- [EB Garamond](https://fonts.google.com/specimen/EB+Garamond) — SIL Open Font License 1.1, self-hosted via `@fontsource/eb-garamond`.
+- [Shippori Mincho](https://fonts.google.com/specimen/Shippori+Mincho) — SIL Open Font License 1.1, self-hosted via `@fontsource/shippori-mincho`.
+
+## Libraries
+
+- [three.js](https://threejs.org) — MIT.
+- [GSAP](https://gsap.com) — GSAP Standard License (free for all uses).
+
+## Own work
+
+- `public/favicon.svg` and `public/og.png` are from the previous version of the site and still self-made.

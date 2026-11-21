@@ -7,11 +7,14 @@ const projects = defineCollection({
     title: z.string(),
     number: z.number(),
     summary: z.string(),
-    status: z.enum(['in-progress', 'done']),
     date: z.coerce.date(),
-    stack: z.array(z.string()).optional(),
-    repo: z.string().url().optional(),
-    live: z.string().url().optional(),
+    facts: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
+    links: z.array(z.object({ label: z.string(), href: z.string().url() })).default([]),
+    // A screenshot under /public, or a short code snippet for work without a screen.
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
+    snippet: z.string().optional(),
+    caption: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });
