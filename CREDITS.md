@@ -28,4 +28,5 @@ Every image and font on botchan.tech, where it comes from, and its licence. No i
 
 ## Own work
 
-- `public/favicon.svg` and `public/og.png` are from the previous version of the site and still self-made.
+- Favicons (`favicon-32.png`, `favicon-32-dark.png`, `favicon-192.png`, `favicon.ico`, `apple-touch-icon.png`) — a seal of 了 ("finished"), self-made in November 2026: the glyph is Shippori Mincho Bold (SIL OFL 1.1) set in a square seal frame, black for light browser themes and white for dark ones.
+- `public/og.png` (1200×630) — composed from the hero's own assets (Turner, Hiroshige, Bodoni Moda, EB Garamond, the seal) and rendered with headless Edge, November 2026.
