@@ -46,7 +46,7 @@ One home page: the hero (Turner's sky, Hiroshige's print of Iyo Province that tu
 
 - Iman's references for this redesign: theboringblog.ai and beautiful-imperfections.com (November 2026); Iman rejected AI-generated comps as "AI slop" and asked for real assets.
 - [CREDITS.md](./CREDITS.md) records every asset's source and licence.
-- Featured projects (chosen by Iman): Rest in Tabs, Read the Rotate, Roundtable.
+- Featured projects (chosen by Iman): Rest in Tabs, Read the Rotate, Roundtable, Ratchet.
 
 ## Product Principles
 

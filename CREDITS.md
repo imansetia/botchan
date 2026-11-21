@@ -13,6 +13,7 @@ Every image and font on botchan.tech, where it comes from, and its licence. No i
 
 - `work-rest-in-tabs.jpg` — captured from the Rest in Tabs extension's own build (graveyard page), November 2026.
 - `work-read-the-rotate.jpg` — captured from the Read the Rotate build, playing the invented demo pack only (no hackathon match data).
+- `work-ratchet.svg` — `assets/demo.svg` from the Ratchet repository (MIT), the recorded output of its `examples/demo.sh`.
 
 ## Fonts
 
