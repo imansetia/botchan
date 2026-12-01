@@ -11,8 +11,8 @@ links:
   - { label: Code, href: 'https://github.com/imansetia/rest-in-tabs' }
   - { label: Demo pages, href: 'https://imansetia.github.io/rest-in-tabs/demo/' }
 image: /art/work-rest-in-tabs.jpg
-imageAlt: 'Rest in Tabs: the graveyard page, a night landscape with a moon, bare trees and an iron fence'
-caption: The graveyard, before the first burial.
+imageAlt: 'Rest in Tabs: the graveyard view populated with fresh, weathered and crumbling tombstones carrying buried tab epitaphs and causes of death'
+caption: 'The graveyard with buried tabs: each stone ages and carries an epitaph and cause of death.'
 ---
 
 Tabs left unused past the idle threshold (three hours by default) are buried once a minute. The active tab, pinned tabs, tabs playing sound and private windows are never buried.

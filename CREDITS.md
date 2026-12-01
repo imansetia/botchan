@@ -9,11 +9,13 @@ Every image and font on botchan.tech, where it comes from, and its licence. No i
 - `uzurakago-1907-botchan-title.jpg` and `roundel-1907.png` — the 坊っちゃん title page from *Uzurakago* (Natsume Sōseki, Shun'yōdō, January 1907), the novel's first book edition. National Diet Library Digital Collections, pid 885509, Public Domain Mark. The roundel is that page's lettering, cleaned to transparent ink.
 - The Japanese line in the hero (おれには青嶋でたくさんだ。) is from the novel's text at Aozora Bunko (card 752), public domain.
 
-## Project screenshots (`public/art/work-*.jpg`)
+## Project screenshots and diagrams (`public/art/work-*`)
 
-- `work-rest-in-tabs.jpg` — captured from the Rest in Tabs extension's own build (graveyard page), November 2026.
+- `work-rest-in-tabs.jpg` — captured from `design/mockup.html` in the Rest in Tabs repository (populated graveyard view), November 2026.
 - `work-read-the-rotate.jpg` — captured from the Read the Rotate build, playing the invented demo pack only (no hackathon match data).
+- `work-roundtable.svg` — architecture diagram derived from Roundtable's README (MIT).
 - `work-ratchet.svg` — `assets/demo.svg` from the Ratchet repository (MIT), the recorded output of its `examples/demo.sh`.
+- `work-ratchet-how-it-works.svg` — `assets/how-it-works.svg` from the Ratchet repository (MIT).
 
 ## Fonts
 

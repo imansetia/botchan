@@ -6,15 +6,18 @@ date: 2026-11-10
 facts:
   - { label: Built with, value: 'Python 3.11+, MCP' }
   - { label: Released, value: 'On PyPI as roundtable-mcp' }
+  - { label: Tests, value: '234 passing (server, worker, auth, skills)' }
   - { label: Licence, value: MIT }
 links:
   - { label: Code, href: 'https://github.com/imansetia/roundtable' }
   - { label: PyPI, href: 'https://pypi.org/project/roundtable-mcp/' }
+image: /art/work-roundtable.svg
+imageAlt: 'Roundtable architecture: AI agents connect with per-agent bearer tokens to one local MCP server backed by a single SQLite file with tasks, messages, and an append-only audit log'
 snippet: |-
   $ pip install roundtable-mcp
   $ roundtable init   # agents.json with fresh tokens
   $ roundtable run    # the board on 127.0.0.1:8000/mcp
-caption: Install and start, from the project's README.
+caption: How agents share one board over MCP without calling each other directly.
 ---
 
 One agent is the leader: it plans, assigns and reviews. The others are workers: they claim tasks, report results and ask for help. Every step goes into an append-only audit log.

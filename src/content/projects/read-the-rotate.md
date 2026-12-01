@@ -1,13 +1,14 @@
 ---
 title: Read the Rotate
 number: 2
-summary: 'A booth mini game: you see a pro VALORANT round on a radar, call the site before the plant, then watch the round play out. Ten rounds, about two minutes.'
+summary: 'A booth mini game: you see a pro VALORANT round on a radar, call the site before the plant, then watch the round play out. Twenty rounds, about four minutes.'
 date: 2026-11-21
 facts:
   - { label: Made for, value: "Cloud9 × JetBrains: Sky's The Limit Hackathon 2026" }
   - { label: Built with, value: 'Phaser 4, TypeScript; a Python data pipeline' }
 links:
   - { label: Code, href: 'https://github.com/imansetia/read-the-rotate' }
+  - { label: Play demo, href: 'https://imansetia.github.io/read-the-rotate/' }
 image: /art/work-read-the-rotate.jpg
 imageAlt: 'Read the Rotate: an LED-style title over a radar with attackers in red, defenders in blue and sites A and B'
 caption: The attract screen, replaying a demo round (made-up data).
