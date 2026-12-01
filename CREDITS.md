@@ -16,6 +16,7 @@ Every image and font on botchan.tech, where it comes from, and its licence. No i
 - `work-roundtable.svg` — architecture diagram derived from Roundtable's README (MIT).
 - `work-ratchet.svg` — `assets/demo.svg` from the Ratchet repository (MIT), the recorded output of its `examples/demo.sh`.
 - `work-ratchet-how-it-works.svg` — `assets/how-it-works.svg` from the Ratchet repository (MIT).
+- `work-frisk.svg` — terminal scan illustration derived from Frisk's README (MIT).
 
 ## Fonts
 
