@@ -1,37 +1,40 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { formatSnippet } from '../lib/snippet';
 
 interface Props {
   entry: CollectionEntry<'projects'>;
   heading?: 'h1' | 'h3'; // h1 on the project's own page
   linkTitle?: boolean;
+  compact?: boolean;
 }
-const { entry, heading = 'h3', linkTitle = true } = Astro.props;
+const { entry, heading = 'h3', linkTitle = true, compact = false } = Astro.props;
 const { title, number, summary, facts, links, image, imageAlt, snippet, caption } = entry.data;
 const Heading = heading;
 const href = `/projects/${entry.id}/`;
-
-// "$ cmd   # note" lines: colour the prompt and the comment (built as a string so <pre> keeps no template indentation).
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const codeHtml = (snippet ?? '')
-  .split('\n')
-  .map((line) => {
-    const [cmd, ...note] = line.replace(/^\$ /, '').split('#');
-    const c = note.length ? `<span class="c">#${esc(note.join('#'))}</span>` : '';
-    return `<span class="p">$</span> ${esc(cmd)}${c}`;
-  })
-  .join('\n');
+const shownFacts = compact ? facts.slice(0, 1) : facts;
+const codeHtml = formatSnippet(snippet ?? '');
 ---
 
 <article class="work">
   <figure class="plate">
     {
       image ? (
-        <div class="mount">
-          <img src={image} alt={imageAlt ?? ''} loading="lazy" decoding="async" />
+        <div class="mount" style={`view-transition-name: plate-${entry.id};`}>
+          <button
+            type="button"
+            class="zoom-trigger"
+            data-zoom-src={image}
+            data-zoom-alt={imageAlt ?? ''}
+            data-zoom-caption={caption ?? title}
+            aria-label={`Inspect ${title} plate larger`}
+          >
+            <img src={image} alt={imageAlt ?? ''} loading="lazy" decoding="async" />
+            <span class="zoom-cue" aria-hidden="true">Inspect</span>
+          </button>
         </div>
       ) : (
-        <div class="mount code">
+        <div class="mount code" style={`view-transition-name: plate-${entry.id};`}>
           <pre set:html={codeHtml} />
         </div>
       )
@@ -40,12 +43,12 @@ const codeHtml = (snippet ?? '')
   </figure>
   <div>
     <span class="idx">No. {String(number).padStart(2, '0')}</span>
-    <Heading>{linkTitle ? <a href={href}>{title}</a> : title}</Heading>
+    <Heading style={`view-transition-name: title-${entry.id};`}>{linkTitle ? <a href={href}>{title}</a> : title}</Heading>
     <p class="lede">{summary}</p>
     {
-      facts.length > 0 && (
+      shownFacts.length > 0 && (
         <dl class="facts">
-          {facts.map((f) => (
+          {shownFacts.map((f) => (
             <>
               <dt>{f.label}</dt>
               <dd>{f.value}</dd>
@@ -55,8 +58,9 @@ const codeHtml = (snippet ?? '')
       )
     }
     {
-      links.length > 0 && (
+      (linkTitle || links.length > 0) && (
         <div class="links">
+          {linkTitle && <a href={href}>Notes →</a>}
           {links.map((l) => (
             <a href={l.href}>{l.label} ↗</a>
           ))}

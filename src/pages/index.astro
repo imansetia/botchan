@@ -20,7 +20,10 @@ const years = [...new Set(projects.map((p) => p.data.date.getFullYear()))].join(
     <p class="tate" lang="ja">おれには青嶋でたくさんだ。<small>夏目漱石『坊っちゃん』</small></p>
     <p class="caption l"><i>Iyo Province, Saijō</i> — Utagawa Hiroshige, about 1853. Iyo is the province of Matsuyama, where the novel is set.</p>
     <p class="caption r">On the back: <i>Botchan</i>, its first page in book form, Shun'yōdō, 1907.</p>
-    <div class="turn" aria-hidden="true"><div class="track"><div class="dot"></div></div><span>Drag to turn</span></div>
+    <button type="button" class="turn" aria-pressed="false" aria-label="Turn print to show the 1907 Botchan page">
+      <span class="track" aria-hidden="true"><span class="dot"></span></span>
+      <span class="turn-label">Drag or click to turn</span>
+    </button>
   </section>
 
   <main id="main">
@@ -30,7 +33,7 @@ const years = [...new Set(projects.map((p) => p.data.date.getFullYear()))].join(
           <div><span class="num">I.</span><h2>Work</h2></div>
           <p>{projects.length} projects, {years}.</p>
         </div>
-        {projects.map((entry) => <Work entry={entry} />)}
+        {projects.map((entry) => <Work entry={entry} compact />)}
       </div>
     </section>
 

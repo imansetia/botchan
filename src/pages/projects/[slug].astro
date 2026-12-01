@@ -4,15 +4,21 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import Work from '../../components/Work.astro';
 import { getCollection, render } from 'astro:content';
+import { formatSnippet } from '../../lib/snippet';
 
 export async function getStaticPaths() {
-  const projects = await getCollection('projects', (entry) => !entry.data.draft);
-  return projects.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+  const projects = (await getCollection('projects', (entry) => !entry.data.draft)).sort((a, b) => a.data.number - b.data.number);
+  return projects.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, prev: projects[i - 1] ?? null, next: projects[i + 1] ?? null },
+  }));
 }
 
-const { entry } = Astro.props;
+const { entry, prev, next } = Astro.props;
 const { Content } = await render(entry);
+const { title, image, snippet, detailImage, detailImageAlt, detailCaption } = entry.data;
 const date = entry.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const detailCodeHtml = image && snippet ? formatSnippet(snippet) : '';
 ---
 
 <BaseLayout title={`${entry.data.title} — Botchan`} description={entry.data.summary}>
@@ -24,7 +30,52 @@ const date = entry.data.date.toLocaleDateString('en-GB', { day: 'numeric', month
         <p class="idx">Started {date}</p>
         <Content />
       </div>
-      <p class="back"><a href="/#work">← All work</a></p>
+      {
+        detailImage ? (
+          <figure class="plate detail-plate">
+            <div class="mount">
+              <button
+                type="button"
+                class="zoom-trigger"
+                data-zoom-src={detailImage}
+                data-zoom-alt={detailImageAlt ?? ''}
+                data-zoom-caption={detailCaption ?? title}
+                aria-label={`Inspect ${title} diagram larger`}
+              >
+                <img src={detailImage} alt={detailImageAlt ?? ''} loading="lazy" decoding="async" />
+                <span class="zoom-cue" aria-hidden="true">Inspect</span>
+              </button>
+            </div>
+            {detailCaption && <figcaption>{detailCaption}</figcaption>}
+          </figure>
+        ) : detailCodeHtml && (
+          <figure class="plate detail-plate">
+            <div class="mount code">
+              <pre set:html={detailCodeHtml} />
+            </div>
+            <figcaption>Install and start, from the project's README.</figcaption>
+          </figure>
+        )
+      }
+      <nav class="pager" aria-label="Other projects">
+        <div class="pager-prev">
+          {prev && (
+            <a href={`/projects/${prev.id}/`}>
+              <span class="pager-label">← Previous</span>
+              <span class="pager-title"><em>No. {String(prev.data.number).padStart(2, '0')}</em> {prev.data.title}</span>
+            </a>
+          )}
+        </div>
+        <a class="pager-all" href="/#work">All work</a>
+        <div class="pager-next">
+          {next && (
+            <a href={`/projects/${next.id}/`}>
+              <span class="pager-label">Next →</span>
+              <span class="pager-title"><em>No. {String(next.data.number).padStart(2, '0')}</em> {next.data.title}</span>
+            </a>
+          )}
+        </div>
+      </nav>
     </div>
   </main>
   <Footer />

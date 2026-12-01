@@ -49,5 +49,16 @@ const {
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <slot />
+    <dialog class="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+      <div class="lightbox-frame">
+        <form method="dialog" class="lightbox-bar">
+          <button type="submit" class="lightbox-close">Close ×</button>
+        </form>
+        <figure class="lightbox-figure">
+          <div class="mount"><img alt="" /></div>
+          <figcaption id="lightbox-caption"></figcaption>
+        </figure>
+      </div>
+    </dialog>
   </body>
 </html>

@@ -98,10 +98,33 @@ async function start(hero: HTMLElement) {
   key.position.set(-3, 3, 4);
   scene.add(key);
 
+  const isCompact = matchMedia('(max-width: 820px), (pointer: coarse)').matches;
+  const turnBtn = hero.querySelector<HTMLButtonElement>('button.turn');
+  const turnLabel = turnBtn?.querySelector<HTMLElement>('.turn-label');
+
   // Drag to turn, with a little inertia; at rest, a slow museum sway.
-  let yaw = 0, vel = 0, dragging = false, lastX = 0, flip = 0;
+  let yaw = 0, vel = 0, dragging = false, lastX = 0, flip = 0, clickedFlip = 0, flipAnim = 0;
+  function syncTurnLabel() {
+    if (!turnBtn) return;
+    const turned = clickedFlip === 1;
+    turnBtn.setAttribute('aria-pressed', String(turned));
+    turnBtn.setAttribute('aria-label', turned ? 'Show Hiroshige print' : 'Turn print to show the 1907 Botchan page');
+    if (turnLabel) {
+      turnLabel.textContent = turned ? 'Show Hiroshige print' : isCompact ? 'Tap or drag to turn' : 'Drag or click to turn';
+    }
+  }
+  syncTurnLabel();
+  turnBtn?.addEventListener('click', () => {
+    clickedFlip = clickedFlip ? 0 : 1;
+    syncTurnLabel();
+    if (reduce) {
+      flipAnim = clickedFlip;
+      frame();
+    }
+  });
+
   hero.addEventListener('pointerdown', (e) => {
-    if (e.button !== 0) return;
+    if (e.button !== 0 || (e.target as Element | null)?.closest('a, button')) return;
     dragging = true;
     lastX = e.clientX;
     hero.setPointerCapture(e.pointerId);
@@ -131,7 +154,8 @@ async function start(hero: HTMLElement) {
       yaw += vel * dt;
       vel *= Math.pow(0.04, dt);
     }
-    const a = yaw + (reduce ? 0 : Math.sin(t * 0.35) * 0.16) + flip * Math.PI;
+    flipAnim = reduce ? clickedFlip : flipAnim + (clickedFlip - flipAnim) * Math.min(1, dt * 8);
+    const a = yaw + (reduce ? 0 : Math.sin(t * 0.35) * 0.16) + (flip + flipAnim) * Math.PI;
     sheet.rotation.y = a;
     sheet.rotation.x = reduce ? 0 : Math.sin(t * 0.27) * 0.03;
     shadow.scale.x = 0.35 + 0.65 * Math.abs(Math.cos(a));
@@ -155,26 +179,28 @@ async function start(hero: HTMLElement) {
   resize();
 
   if (!reduce) {
-    // Scrolling turns the sheet to its verso; the title leaves inside the same pin
-    // (a second trigger on the pinned hero would only start after the pin).
-    gsap.registerPlugin(ScrollTrigger);
-    const title = hero.querySelector<HTMLElement>('.title');
-    ScrollTrigger.create({
-      trigger: hero,
-      start: 'top top',
-      end: '+=90%',
-      pin: true,
-      scrub: 0.8,
-      onUpdate: (s) => {
-        flip = s.progress;
-        const k = Math.min(1, s.progress * 1.7);
-        if (title) {
-          title.style.opacity = String(1 - k);
-          title.style.transform = `translateY(${-40 * k}px)`;
-        }
-      },
-    });
-    ScrollTrigger.refresh(); // the pin adds height; triggers made earlier must re-measure
+    if (!isCompact) {
+      // Scrolling turns the sheet to its verso; the title leaves inside the same pin
+      // (a second trigger on the pinned hero would only start after the pin).
+      gsap.registerPlugin(ScrollTrigger);
+      const title = hero.querySelector<HTMLElement>('.title');
+      ScrollTrigger.create({
+        trigger: hero,
+        start: 'top top',
+        end: '+=90%',
+        pin: true,
+        scrub: 0.8,
+        onUpdate: (s) => {
+          flip = s.progress;
+          const k = Math.min(1, s.progress * 1.7);
+          if (title) {
+            title.style.opacity = String(1 - k);
+            title.style.transform = `translateY(${-40 * k}px)`;
+          }
+        },
+      });
+      ScrollTrigger.refresh(); // the pin adds height; triggers made earlier must re-measure
+    }
 
     let visible = true;
     new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(hero);
