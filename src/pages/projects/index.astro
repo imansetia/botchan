@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { getCollection } from 'astro:content';
+
+const projects = (await getCollection('projects', (e) => !e.data.draft)).sort((a, b) => a.data.number - b.data.number);
+---
+
+<BaseLayout title="Work — Botchan" description="Every Botchan project on one page: what it does, one fact that proves it, and where to try it." quiet>
+  <Header />
+  <main id="main" class="project">
+    <div class="inner">
+      <h1>Work</h1>
+      <ul class="index">
+        {
+          projects.map(({ id, data }) => (
+            <li>
+              <h2 style={`view-transition-name: title-${id};`}><a href={`/projects/${id}/`}>{data.title}</a></h2>
+              <div>
+                {/* the first sentence says what it is; the project page has the rest */}
+                <p>{data.summary.split(/(?<=\.)\s/)[0]}</p>
+                {data.facts[0] && <p class="proof">{data.facts[0].label}: {data.facts[0].value}</p>}
+              </div>
+              <div class="links">
+                {data.links.map((l) => <a href={l.href} aria-label={`${l.label}, ${data.title}`}>{l.label}</a>)}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

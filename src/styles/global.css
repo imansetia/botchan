@@ -48,7 +48,7 @@ a:hover, a:focus-visible { color: var(--vermilion); }
 .mount.code pre { font-family: var(--font-code); font-size: clamp(14px, 1.15vw, 17px); line-height: 2; white-space: pre-wrap; }
 .mount.code .p { color: var(--lamp); }
 .mount.code .c { color: var(--ink-code); }
-.plate figcaption { font-size: 14.5px; line-height: 1.45; color: var(--ink-soft); margin-top: 16px; padding-left: 12px; border-left: 1px solid var(--line); }
+.plate figcaption { font-size: 16px; line-height: 1.45; color: var(--ink-soft); margin-top: 16px; padding-left: 12px; border-left: 1px solid var(--line); }
 .idx { font-family: var(--font-display); font-size: 20px; color: var(--ink-soft); }
 .project h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(40px, 4.4vw, 70px); line-height: 1; margin: .12em 0 .4em; }
 .lede { font-size: 22px; line-height: 1.5; max-width: 26em; }
@@ -70,6 +70,15 @@ a:hover, a:focus-visible { color: var(--vermilion); }
 .pager-all { padding: 10px 8px; }
 .pager-label { font-size: 14px; color: var(--ink-soft); }
 .pager-title { font-family: var(--font-display); font-size: clamp(20px, 2vw, 26px); line-height: 1.15; }
+
+/* ---------- all projects ---------- */
+.index { list-style: none; padding: 0; }
+.index li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 2fr); gap: 6px clamp(24px, 4vw, 64px); align-items: baseline; padding: 26px 0; border-top: 1px solid var(--line); }
+.index h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(28px, 2.6vw, 38px); line-height: 1.1; }
+.index h2 a { display: block; padding: 7px 0; }
+.index p { max-width: 34em; text-wrap: pretty; }
+.index .proof { margin-top: .4em; font-weight: 700; }
+.index .links { margin-top: 0; }
 
 /* ---------- lightbox dialog ---------- */
 dialog:not([open]) { display: none; } /* iPhones before iOS 15.4 do not know <dialog> and would show it on the page */
@@ -120,7 +129,7 @@ dialog.lightbox[open]:where(:not([data-closing])) {
 .lightbox-close:focus-visible { outline: 1px solid var(--cream); outline-offset: 4px; }
 .lightbox-figure .mount { will-change: auto; }
 .lightbox-figure .mount img { max-height: 76svh; width: auto; max-width: 100%; margin: 0 auto; }
-.lightbox-figure figcaption { margin-top: 14px; font-size: 15px; color: var(--mist-deep); border-left: 1px solid var(--line); padding-left: 12px; }
+.lightbox-figure figcaption { margin-top: 14px; font-size: 16px; color: var(--mist-deep); border-left: 1px solid var(--line); padding-left: 12px; }
 
 /* ---------- colophon ---------- */
 .colophon { padding: 48px var(--gutter) 56px; border-top: 1px solid var(--line); font-size: 15px; color: var(--ink-soft); }
@@ -129,7 +138,7 @@ dialog.lightbox[open]:where(:not([data-closing])) {
 .colophon p + p { margin-top: .8em; }
 
 @media (max-width: 820px) {
-  .work { grid-template-columns: 1fr; }
+  .work, .index li { grid-template-columns: 1fr; }
   .pager { grid-template-columns: 1fr; gap: 16px; }
   .pager-next { text-align: left; justify-self: start; }
 }

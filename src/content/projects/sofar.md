@@ -4,8 +4,8 @@ number: 6
 summary: 'Ask about the book you are reading and get answers that only use the chapters you have already read.'
 date: 2026-12-09
 facts:
-  - { label: Demo book, value: 'Botchan by Natsume Sōseki, eleven chapters, public domain' }
   - { label: Spoiler guard, value: 'Every read filters on the chapter; if nothing matches, no model is called' }
+  - { label: Demo book, value: 'Botchan by Natsume Sōseki, eleven chapters, public domain' }
   - { label: Built with, value: 'Python 3.10+, Relate by Neo4j, Streamlit' }
 links:
   - { label: Code, href: 'https://github.com/imansetia/sofar' }

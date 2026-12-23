@@ -46,7 +46,7 @@ Replaced in December 2026: "Turner Island" (cream paper, Bodoni Moda, plates lef
 
 ## Layout
 
-Each stop is 175vh: 75vh of rest with the text pinned, then one screen of travel. Text alternates sides with the scene opposite it. On tall screens the scene moves up and the text sits at the bottom.
+Each stop is 175vh: 75vh of rest with the text pinned, then one screen of travel. Text alternates sides with the scene opposite it. For anyone in a hurry, "Work" in the header opens `/projects/`: every project on one plain page, with the first sentence of its summary, the first of its `facts` as proof, and its links. Put the strongest fact first. On tall screens the scene moves up and the text sits at the bottom.
 
 ## Scenes
 

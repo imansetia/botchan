@@ -4,8 +4,8 @@ number: 1
 summary: A Chrome and Edge extension that buries idle tabs in a graveyard, so the browser stays light and nothing is lost. One click resurrects them.
 date: 2026-11-16
 facts:
-  - { label: Made for, value: 'Kiroween 2026, built with Kiro' }
   - { label: Built with, value: 'TypeScript; 345 unit and property-based tests' }
+  - { label: Made for, value: 'Kiroween 2026, built with Kiro' }
   - { label: Privacy, value: 'No account, no backend, nothing leaves the device' }
 links:
   - { label: Code, href: 'https://github.com/imansetia/rest-in-tabs' }

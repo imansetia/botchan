@@ -46,7 +46,7 @@ One home page: a journey across a lake with a stop for every project. The openin
 
 - Iman's references for this redesign: theboringblog.ai and beautiful-imperfections.com (November 2026); Iman rejected AI-generated comps as "AI slop" and asked for real assets.
 - [CREDITS.md](./CREDITS.md) records every asset's source and licence.
-- Featured projects (chosen by Iman): Rest in Tabs, Read the Rotate, Roundtable, Ratchet, Frisk, SoFar, History as Graph, Sixth Seat, Sendika (the last four added December 2026 at Iman's request; Sixth Seat, Sendika, and Roundtable were still private repositories when this version went live, so their GitHub links return 404 until they are made public).
+- Featured projects (chosen by Iman): Rest in Tabs, Read the Rotate, Roundtable, Ratchet, Frisk, SoFar, History as Graph, Sixth Seat, Sendika (the last four added December 2026 at Iman's request; Sixth Seat, Sendika, and Roundtable were still private repositories when this version went live, so their Code links are left out. When one becomes public, put its link back from the comment in its file under `src/content/projects/`; when all three are, change "Most of it is open." on the home page back to "All of it is open.").
 
 ## Product Principles
 

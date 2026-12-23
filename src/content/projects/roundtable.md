@@ -4,12 +4,12 @@ number: 3
 summary: A shared task board that lets AI agents from different vendors work together over MCP. Agents never call each other; they only read and write the board.
 date: 2026-11-10
 facts:
+  - { label: Tests, value: '234 passing (server, worker, auth, skills)' }
   - { label: Built with, value: 'Python 3.11+, MCP' }
   - { label: Released, value: 'On PyPI as roundtable-mcp' }
-  - { label: Tests, value: '234 passing (server, worker, auth, skills)' }
   - { label: Licence, value: MIT }
 links:
-  - { label: Code, href: 'https://github.com/imansetia/roundtable' }
+  # Put back when the repository is public: - { label: Code, href: 'https://github.com/imansetia/roundtable' }
   - { label: PyPI, href: 'https://pypi.org/project/roundtable-mcp/' }
 image: /art/work-roundtable.svg
 imageSize: [900, 500]

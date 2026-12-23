@@ -97,9 +97,8 @@ const works = projects.filter((p) => stops[p.id]).map((p) => ({ ...stops[p.id], 
     </section>
 
     {
-      works.map((w, i) => (
+      works.map((w) => (
         <section class:list={['s', w.side]} id={w.id}>
-          {i === 0 && <span id="work" />}
           <div class="pin">
             <div class="t">
               <h2 style={`view-transition-name: title-${w.id};`}>{w.title}</h2>
@@ -121,7 +120,7 @@ const works = projects.filter((p) => stops[p.id]).map((p) => ({ ...stops[p.id], 
     <section class="s low end" id="elsewhere">
       <div class="pin">
         <div class="t">
-          <h2>All of it is open.</h2>
+          <h2>Most of it is open.</h2>
           <div class="row"><a class="go" href="https://github.com/imansetia">Open the workshop on GitHub</a></div>
           <p>The workshop borrows its name from <i>Botchan</i>, the 1906 novel by Natsume Sōseki. Lake: J.M.W. Turner, <i>Norham Castle, Sunrise</i>, about 1845. Lanterns after Kobayashi Kiyochika, <i>Fireworks at Ikenohata</i>, 1881. Both public domain.</p>
         </div>

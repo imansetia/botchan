@@ -15,7 +15,7 @@ imageSize: [900, 546]
 imageAlt: 'A ratchet run: the score goes 4 to 0, a step with no gain is undone, a step that breaks an old feature is caught, and an attempt to edit the test is blocked'
 caption: 'examples/demo.sh, from the project: score 4 to 0, one bad idea undone, one regression caught, one cheat blocked.'
 detailImage: /art/work-ratchet-how-it-works.svg
-detailImageAlt: 'How Ratchet works: the agent writes a check, ratchet.py init locks it, then each small change goes through ratchet.py try—committed if the score improves and guards pass, otherwise undone.'
+detailImageAlt: 'How Ratchet works: the agent writes a check, ratchet.py init locks it, then each small change goes through ratchet.py try: committed if the score improves and guards pass, otherwise undone.'
 detailCaption: 'The loop: every step is scored against locked checks and guards before anything is committed.'
 ---
 

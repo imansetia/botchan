@@ -4,12 +4,12 @@ number: 8
 summary: 'Draft advice and scouting for a League of Legends coaching staff. Every number shows where it came from and how many games stand behind it.'
 date: 2026-12-02
 facts:
-  - { label: Made for, value: "Cloud9 × JetBrains: Sky's The Limit Hackathon 2026, macro scouting and draft management" }
   - { label: Data, value: "Oracle's Elixir 2026: 1,874 top-tier games, bundled as totals" }
+  - { label: Made for, value: "Cloud9 × JetBrains: Sky's The Limit Hackathon 2026, macro scouting and draft management" }
   - { label: Built with, value: 'TypeScript, React, Vite; no backend and no API keys' }
   - { label: Licence, value: MIT }
 links:
-  - { label: Code, href: 'https://github.com/imansetia/Sixth-Seat' }
+  # Put back when the repository is public: - { label: Code, href: 'https://github.com/imansetia/Sixth-Seat' }
   - { label: Open the app, href: 'https://imansetia.github.io/Sixth-Seat/' }
 image: /art/work-sixth-seat.jpg
 imageSize: [840, 637]

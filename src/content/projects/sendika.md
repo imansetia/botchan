@@ -8,8 +8,8 @@ facts:
   - { label: Memory, value: 'About 9 MB idle and 16 MB at its peak, measured by a script in the project' }
   - { label: Built with, value: 'Rust, SQLite; the dashboard is inside the binary' }
   - { label: Works with, value: 'Any model that speaks the OpenAI chat format' }
-links:
-  - { label: Code, href: 'https://github.com/imansetia/sendika' }
+# Put back when the repository is public: - { label: Code, href: 'https://github.com/imansetia/sendika' }
+links: []
 snippet: |-
   $ cargo build --release   # target/release/sendika
   $ cargo test
