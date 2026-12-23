@@ -12,6 +12,7 @@ links:
   - { label: Code, href: 'https://github.com/imansetia/roundtable' }
   - { label: PyPI, href: 'https://pypi.org/project/roundtable-mcp/' }
 image: /art/work-roundtable.svg
+imageSize: [900, 500]
 imageAlt: 'Roundtable architecture: AI agents connect with per-agent bearer tokens to one local MCP server backed by a single SQLite file with tasks, messages, and an append-only audit log'
 snippet: |-
   $ pip install roundtable-mcp

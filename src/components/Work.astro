@@ -2,25 +2,20 @@
 import type { CollectionEntry } from 'astro:content';
 import { formatSnippet } from '../lib/snippet';
 
+// The top of a project page: its plate (screenshot or code) beside the facts.
 interface Props {
   entry: CollectionEntry<'projects'>;
-  heading?: 'h1' | 'h3'; // h1 on the project's own page
-  linkTitle?: boolean;
-  compact?: boolean;
 }
-const { entry, heading = 'h3', linkTitle = true, compact = false } = Astro.props;
-const { title, number, summary, facts, links, image, imageAlt, snippet, caption } = entry.data;
-const Heading = heading;
-const href = `/projects/${entry.id}/`;
-const shownFacts = compact ? facts.slice(0, 1) : facts;
-const codeHtml = formatSnippet(snippet ?? '');
+const { entry } = Astro.props;
+const { title, summary, facts, links, image, imageSize, imageAlt, snippet, caption } = entry.data;
+const [width, height] = imageSize ?? [];
 ---
 
 <article class="work">
   <figure class="plate">
     {
       image ? (
-        <div class="mount" style={`view-transition-name: plate-${entry.id};`}>
+        <div class="mount">
           <button
             type="button"
             class="zoom-trigger"
@@ -29,26 +24,25 @@ const codeHtml = formatSnippet(snippet ?? '');
             data-zoom-caption={caption ?? title}
             aria-label={`Inspect ${title} plate larger`}
           >
-            <img src={image} alt={imageAlt ?? ''} loading="lazy" decoding="async" />
+            <img src={image} alt={imageAlt ?? ''} width={width} height={height} />
             <span class="zoom-cue" aria-hidden="true">Inspect</span>
           </button>
         </div>
       ) : (
-        <div class="mount code" style={`view-transition-name: plate-${entry.id};`}>
-          <pre set:html={codeHtml} />
+        <div class="mount code">
+          <pre set:html={formatSnippet(snippet ?? '')} />
         </div>
       )
     }
     {caption && <figcaption>{caption}</figcaption>}
   </figure>
   <div>
-    <span class="idx">No. {String(number).padStart(2, '0')}</span>
-    <Heading style={`view-transition-name: title-${entry.id};`}>{linkTitle ? <a href={href}>{title}</a> : title}</Heading>
+    <h1 style={`view-transition-name: title-${entry.id};`}>{title}</h1>
     <p class="lede">{summary}</p>
     {
-      shownFacts.length > 0 && (
+      facts.length > 0 && (
         <dl class="facts">
-          {shownFacts.map((f) => (
+          {facts.map((f) => (
             <>
               <dt>{f.label}</dt>
               <dd>{f.value}</dd>
@@ -58,11 +52,10 @@ const codeHtml = formatSnippet(snippet ?? '');
       )
     }
     {
-      (linkTitle || links.length > 0) && (
+      links.length > 0 && (
         <div class="links">
-          {linkTitle && <a href={href}>Notes →</a>}
           {links.map((l) => (
-            <a href={l.href}>{l.label} ↗</a>
+            <a href={l.href}>{l.label}</a>
           ))}
         </div>
       )

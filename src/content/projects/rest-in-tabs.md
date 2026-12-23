@@ -11,6 +11,7 @@ links:
   - { label: Code, href: 'https://github.com/imansetia/rest-in-tabs' }
   - { label: Demo pages, href: 'https://imansetia.github.io/rest-in-tabs/demo/' }
 image: /art/work-rest-in-tabs.jpg
+imageSize: [1440, 810]
 imageAlt: 'Rest in Tabs: the graveyard view populated with fresh, weathered and crumbling tombstones carrying buried tab epitaphs and causes of death'
 caption: 'The graveyard with buried tabs: each stone ages and carries an epitaph and cause of death.'
 ---

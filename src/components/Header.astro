@@ -1,17 +1,16 @@
 ---
 interface Props {
-  overlay?: boolean; // sits on top of the hero on the home page
+  overlay?: boolean; // fixed above the lake on the home page
 }
 const { overlay = false } = Astro.props;
 ---
 
 <header class:list={['bar', { overlay }]}>
-  <a class="mark" href="/"><img src="/art/roundel-1907.png" alt="" width="42" height="43" /><span>Botchan</span></a>
+  <a class="mark" href="/">Botchan</a>
   <nav aria-label="Sections">
     <ul>
-      <li><a href="/#work"><em>I.</em>Work</a></li>
-      <li><a href="/#about"><em>II.</em>About</a></li>
-      <li><a href="/#elsewhere"><em>III.</em>Elsewhere</a></li>
+      <li><a href="/#work">Work</a></li>
+      <li><a href="https://github.com/imansetia">GitHub</a></li>
     </ul>
   </nav>
 </header>

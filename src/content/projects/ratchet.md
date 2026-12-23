@@ -11,6 +11,7 @@ facts:
 links:
   - { label: Code, href: 'https://github.com/imansetia/ratchet' }
 image: /art/work-ratchet.svg
+imageSize: [900, 546]
 imageAlt: 'A ratchet run: the score goes 4 to 0, a step with no gain is undone, a step that breaks an old feature is caught, and an attempt to edit the test is blocked'
 caption: 'examples/demo.sh, from the project: score 4 to 0, one bad idea undone, one regression caught, one cheat blocked.'
 detailImage: /art/work-ratchet-how-it-works.svg

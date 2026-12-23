@@ -4,12 +4,11 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 ---
 
-<BaseLayout title="Not found — Botchan" description="No page by this name.">
+<BaseLayout title="Not found — Botchan" description="No page by this name." quiet>
   <Header />
-  <main id="main" class="chapter">
+  <main id="main" class="project">
     <div class="inner">
-      <span class="num">404.</span>
-      <h2>No page by this name.</h2>
+      <h1>No page by this name.</h1>
       <p class="back"><a href="/">← Back to the start</a></p>
     </div>
   </main>

@@ -1,115 +1,80 @@
 ---
 name: Botchan
-description: Turner Island — a classic, quietly luxurious portfolio that opens on one real artwork you can turn.
+description: The Lake — one painted lake you travel across, with a small playable scene for every project.
 colors:
-  paper: "#efe7d3"
-  paper-deep: "#e4d9bf"
-  mount: "#f7f1e3"
-  mount-edge: "#dccfae"
-  ink: "#1d1712"
-  ink-soft: "#5a4f42"
-  ink-code: "#b8ab92"
-  gold: "#a8843a"
-  vermilion: "#b5402c"
+  mist: "#e3e8ea"
+  mist-deep: "#d2dade"
+  mount: "#f6f7f4"
+  mount-edge: "#c3ccd2"
+  ink: "#1b2240"
+  ink-soft: "#4a5272"
+  cream: "#f3ead2"
+  line: "#8a97b5"
+  lamp: "#ffd98a"
+  vermilion: "#b0361f"
 typography:
   display:
-    fontFamily: "'Bodoni Moda Variable', Didot, serif"
-    fontSize: "clamp(60px, 9vw, 140px)"
+    fontFamily: "'Reggae One', Georgia, serif"
     fontWeight: 400
-    lineHeight: 0.9
-  heading:
-    fontFamily: "'Bodoni Moda Variable', Didot, serif"
-    fontSize: "clamp(48px, 6vw, 96px)"
-    fontWeight: 400
-    lineHeight: 1
-  work-title:
-    fontFamily: "'Bodoni Moda Variable', Didot, serif"
-    fontSize: "clamp(40px, 4.4vw, 70px)"
-    fontWeight: 400
-  numeral:
-    fontFamily: "'Bodoni Moda Variable', Didot, serif"
-    fontStyle: italic
-    fontSize: "20–22px"
+    lineHeight: 1.02
   body:
-    fontFamily: "'EB Garamond', Garamond, Georgia, serif"
-    fontSize: "20px"
-    lineHeight: 1.6
-  lede:
-    fontFamily: "'EB Garamond', Garamond, Georgia, serif"
-    fontSize: "22px"
-    lineHeight: 1.5
-  label:
-    fontFamily: "'EB Garamond', Garamond, Georgia, serif"
-    fontVariantCaps: all-small-caps
-    letterSpacing: "0.14em"
-  japanese:
-    fontFamily: "'Shippori Mincho', serif"
-    writingMode: vertical-rl
-  code:
-    fontFamily: "ui-monospace, 'Cascadia Mono', Consolas, monospace"
-spacing:
-  gutter: "clamp(20px, 6vw, 96px)"
-  measure: "1320px"
-  chapter: "clamp(96px, 11vw, 168px)"
-components:
-  mount:
-    backgroundColor: "{colors.mount}"
-    border: "1px solid {colors.mount-edge}"
-    padding: "clamp(12px, 1.5vw, 22px)"
-  mount-code:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
+    fontFamily: "'Zen Kaku Gothic New', system-ui, sans-serif"
+    fontWeight: 500
+    fontSize: "18px"
+    lineHeight: 1.55
 ---
 
 # Design System: Botchan
 
 ## Overview
 
-**North star: "Turner Island".** The site opens on one real artwork held up like a museum piece: Utagawa Hiroshige's *Iyo Province, Saijō* (the province of Matsuyama, where *Botchan* is set), floating in front of J.M.W. Turner's *Norham Castle, Sunrise* — Turner being the painter the novel's characters name a pine island after. Drag the print and it turns; scroll and it turns over to the 坊っちゃん title page of the 1907 first edition. After the hero, the novel steps aside and the page becomes a classic portfolio: works mounted like plates, set in a classic book face.
+**North star: "The Lake".** The home page is J.M.W. Turner's *Norham Castle, Sunrise* used as a real place. Its sky and water fill the screen, five paper lanterns spell ぼっちゃん, and scrolling moves a camera across the water while the hour changes. Every project is a stop on the way, and every stop is something you can touch.
 
-Replaced in November 2026: the previous "museum kertas tinta" world (cream paper, Shippori Mincho headings, Barlow micro-labels, a dark theme) and every rule tied to it.
+Replaced in December 2026: "Turner Island" (cream paper, Bodoni Moda, plates left and right).
 
-## Colours
+## Colour
 
-Taken from the artworks, not invented: Turner's haze is the hero's ground (the painting itself, lifted 22% toward paper so type reads), and the rest of the site is Meiji paper and sumi ink.
-
-- **Paper** `#efe7d3` — the page ground everywhere after the hero. **Paper deep** `#e4d9bf` for the colophon and quiet dividers.
-- **Mount** `#f7f1e3` with **mount edge** `#dccfae` — the passe-partout around each screenshot, a step brighter than the page.
-- **Ink** `#1d1712` — text and the code panel. **Ink soft** `#5a4f42` for captions, numerals and meta.
-- **Gold** `#a8843a` — hairlines only: chapter rules, caption rules, link underlines, the turn track. Never a fill, never foil.
-- **Vermilion** `#b5402c` — hover, focus, and the dot on the turn track. One per screen.
-
-One light theme; there is no dark mode.
+- The painting carries the colour. `hours` in `src/scripts/lake-scene.js` grades it once per stop: morning, mist, noon, late gold, dusk, blue hour, before first light, sunrise, clear forenoon, still afternoon, morning again. Neighbouring stops blend, so no screen jumps.
+- Text is **ink** by day and **cream** after dusk (`.cream` on a section). A soft veil in the shader sits behind the text and keeps it readable.
+- **Vermilion** and **lamp** yellow belong to the lanterns, hover and focus.
+- Project pages use the same painting far away under **mist**. One light theme.
 
 ## Typography
 
-- **Bodoni Moda** (variable, optical sizes) for the wordmark, chapter headings, work titles, and italic numerals (*I.*, *No. 01*). It carries the "classic and luxurious" voice; keep it at weight 400.
-- **EB Garamond** for everything read: body 20px, ledes 22px, captions 14.5px, and labels as tracked all-small-caps (never a separate sans).
-- **Shippori Mincho**, vertical, only for the hero's one Japanese line.
-- System monospace only inside the code panel.
+- **Reggae One** for the mark, titles and the lanterns. One weight, never faked bold or italic.
+- **Zen Kaku Gothic New** 500 for reading, 700 for status lines and buttons. Only Latin files ship; the lanterns load one small kana file (`src/styles/lake.css`).
 
 ## Layout
 
-One column of chapters on full-bleed paper, side gutter `clamp(20px, 6vw, 96px)`, content capped at 1320px. Chapters are separated by a gold hairline and generous air (`clamp(96px, 11vw, 168px)`). A chapter opens with an italic Roman numeral above a large Bodoni heading. Works alternate plate-left / plate-right on a 7:5 grid and stack under 820px, plate first.
+Each stop is 175vh: 75vh of rest with the text pinned, then one screen of travel. Text alternates sides with the scene opposite it. On tall screens the scene moves up and the text sits at the bottom.
 
-## Elevation & Depth
+## Scenes
 
-Depth belongs to objects: the hero print casts a soft shadow on the haze, and each mount carries one soft shadow (`0 34px 70px rgba(40,30,15,.18)`). Flat surfaces get hairlines, not shadows.
+| Stop | What it does |
+|---|---|
+| Rest in Tabs | Stones cut like browser tabs; click one and it wakes |
+| Read the Rotate | Five red lamps cross a radar; call A or B before they arrive |
+| Roundtable | A boat takes the task from the table and brings it back |
+| Ratchet | A wheel and pawl step through the six real steps of `examples/demo.sh` |
+| Frisk | Your lamp shows hidden ink on an invented README |
+| SoFar | Nicknames from *Botchan* turn over in the chapter where the novel first uses them |
+| History as Graph | One island, Mataram, comes apart at the treaties of 1755 and 1757 while the family threads hold |
+| Sixth Seat | A sixth lantern sits beside a five-seat draft bench. More games fill the sign: no rate at 2, a count at 7, a percentage at 12, the last two with their interval |
+| Sendika | A boat waits at a water gate. Approve and the gate opens for that one trip; refuse and it turns back |
 
-## Components
+A new project needs an entry in `stops` (`src/pages/index.astro`), a place and an action in `lake-scene.js`, an hour, and a camera position in `stop`.
 
-- **Hero** — Turner canvas (WebGL shader, slow drift) + Hiroshige sheet with the 1907 verso; drag to turn with inertia, idle sway, scroll-driven flip inside a pinned hero; still `<img>` fallback without WebGL. Captions sit in the bottom corners behind gold rules; the vertical Japanese line sits left.
-- **Work** (`src/components/Work.astro`) — a plate (screenshot in a mount, or a code panel for work without a screen) with a caption, then numeral, title, lede, a facts list (small-caps terms), and underlined small-caps links. Used on the home page and, with an `h1`, on each project page.
-- **Doors** — full-width Bodoni rows with a small-caps note on the right.
-- **Colophon** — the 1907 roundel and the source of every image.
+On phones the stops are composed for a screen 844px tall. `aim()` in `lake-scene.js` lifts the water line and steps the camera back when the address bar or a short screen moves the text up, so a new scene should stay about as tall as the others. The oldest Safari checked is iOS 14.2: `cssTarget` in `astro.config.mjs` keeps media queries in the form it reads, and `.at()` must not be used in the scene.
 
 ## Motion
 
-GSAP only, orchestrated once: plates rise 70px with a slight rotateX as they enter; text rises 26px; on fine pointers a mount tilts up to 3° toward the cursor. Everything is skipped under `prefers-reduced-motion`.
+- Everything pauses with the Pause button and when the tab is hidden. With `prefers-reduced-motion` nothing moves by itself: the camera cuts from stop to stop and each interaction shows its result at once.
+- Slow devices lose resolution, never position: the camera always keeps up with the text.
+- Without WebGL or JavaScript the painting stays still, the text and links remain, and the play buttons are not shown.
 
 ## Do's and Don'ts
 
-- **Do** use only real, licensed artworks, scans and screenshots, and credit each one.
-- **Do** keep the novel inside the hero; the portfolio talks about the work.
-- **Don't** generate images with AI, fake textures with filters, or add gold as a fill.
-- **Don't** add a second accent colour or a sans-serif.
+- **Do** give each project its own interaction. **Don't** repeat a card.
+- **Do** use real artworks and credit them. **Don't** use AI-generated images.
+- **Don't** put project names or a list of what gets made in the opening.
+- **Don't** place a flat, loud colour block after the lake.

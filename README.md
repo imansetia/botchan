@@ -1,19 +1,19 @@
-# botchan.tech — mulai ulang desain (redesign v3)
+# botchan.tech
 
-Branch `redesign-v3` adalah mulai ulang dari awal, dibuat 7 November 2026.
-Yang diganti: **warna, huruf, dan tata letak**. Yang dipertahankan: konsep
-adegan 3D (pulau berpinus, ember kayu, handuk merah — dari novel *Botchan*
-karya Natsume Sōseki), aturan isi, dan stack (Astro + GitHub Pages).
+Situs portofolio Botchan: Astro statis, tayang di GitHub Pages dari branch `main`.
 
-Peta branch:
+```
+npm install
+npm run dev      # pratinjau lokal
+npm run build    # hasil di dist/
+```
 
-| Branch | Isi |
+| Berkas | Isi |
 |---|---|
-| `main` | Situs lama (HTML murni) — inilah yang tayang di botchan.tech sekarang |
-| `redesign` | Percobaan paling lama — disimpan, tidak dilanjutkan |
-| `redesign-v2` | Redesign Tahap 1–5a + arsip Tahap 5b — disimpan, tidak dilanjutkan |
-| `redesign-v3` | **Mulai ulang (branch ini)** — kerja baru terjadi di sini |
+| `src/pages/index.astro` | Beranda: teks tiap perhentian di danau |
+| `src/scripts/lake.js` | Menghubungkan guliran dengan teks dan kamera |
+| `src/scripts/lake-scene.js` | Danau 3D dan lima adegan karya |
+| `src/content/projects/*.md` | Isi halaman proyek |
+| `DESIGN.md`, `PRODUCT.md`, `CREDITS.md` | Aturan desain, aturan isi, sumber gambar dan huruf |
 
-File sisa percobaan lama di folder ini (`blender/`, `renders/`, `node_modules/`,
-`dist/`) sengaja dibiarkan dan diabaikan Git — bahan adegan lama masih
-diperlukan kalau adegan 3D dibuat ulang dengan tampilan baru.
+Setiap push ke `main` langsung diterbitkan lewat `.github/workflows/deploy.yml`.

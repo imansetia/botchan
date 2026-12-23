@@ -1,42 +1,4 @@
-// Portfolio motion: mounted plates rise and settle as they enter; a light tilt follows
-// the pointer; plates open in a native modal lightbox. Content stays visible without opacity hiding.
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  gsap.registerPlugin(ScrollTrigger);
-  const belowFold = (el: HTMLElement) => el.getBoundingClientRect().top > window.innerHeight * 0.92;
-
-  gsap.utils
-    .toArray<HTMLElement>('.work .mount')
-    .filter(belowFold)
-    .forEach((el) =>
-      gsap.from(el, { y: 56, rotateX: 6, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 95%', once: true } }),
-    );
-  gsap.utils
-    .toArray<HTMLElement>('.head, .work h3, .work .lede, .facts, .links, .about .big, .doors a')
-    .filter(belowFold)
-    .forEach((el) =>
-      gsap.from(el, { y: 24, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 96%', once: true } }),
-    );
-  if (matchMedia('(pointer: fine)').matches) {
-    for (const plate of document.querySelectorAll<HTMLElement>('.work .plate')) {
-      const mount = plate.querySelector('.mount');
-      if (!mount) continue;
-      plate.addEventListener('pointermove', (e) => {
-        const r = plate.getBoundingClientRect();
-        gsap.to(mount, {
-          rotateY: ((e.clientX - r.left) / r.width - 0.5) * 6,
-          rotateX: -((e.clientY - r.top) / r.height - 0.5) * 6,
-          duration: 0.6,
-          ease: 'power2.out',
-        });
-      });
-      plate.addEventListener('pointerleave', () => gsap.to(mount, { rotateY: 0, rotateX: 0, duration: 0.9, ease: 'power3.out' }));
-    }
-  }
-}
-
+// Plates open larger in a native modal dialog.
 let supportsDisplayTransition: boolean | undefined;
 function canTransitionDisplay() {
   if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
@@ -74,7 +36,13 @@ async function closeTopLayer(element: HTMLDialogElement) {
 }
 
 const dialog = document.querySelector<HTMLDialogElement>('dialog.lightbox');
-if (dialog) {
+if (dialog && !('showModal' in dialog)) {
+  // Before iOS 15.4 there is no modal dialog: open the picture itself
+  document.addEventListener('click', (event) => {
+    const src = (event.target as Element | null)?.closest<HTMLElement>('[data-zoom-src]')?.dataset.zoomSrc;
+    if (src) location.href = src;
+  });
+} else if (dialog) {
   const img = dialog.querySelector<HTMLImageElement>('figure img');
   const caption = dialog.querySelector<HTMLElement>('#lightbox-caption');
   const closeBtn = dialog.querySelector<HTMLButtonElement>('.lightbox-close');

@@ -21,11 +21,11 @@ const date = entry.data.date.toLocaleDateString('en-GB', { day: 'numeric', month
 const detailCodeHtml = image && snippet ? formatSnippet(snippet) : '';
 ---
 
-<BaseLayout title={`${entry.data.title} — Botchan`} description={entry.data.summary}>
+<BaseLayout title={`${entry.data.title} — Botchan`} description={entry.data.summary} quiet>
   <Header />
   <main id="main" class="project">
     <div class="inner">
-      <Work entry={entry} heading="h1" linkTitle={false} />
+      <Work entry={entry} />
       <div class="prose">
         <p class="idx">Started {date}</p>
         <Content />
@@ -42,7 +42,7 @@ const detailCodeHtml = image && snippet ? formatSnippet(snippet) : '';
                 data-zoom-caption={detailCaption ?? title}
                 aria-label={`Inspect ${title} diagram larger`}
               >
-                <img src={detailImage} alt={detailImageAlt ?? ''} loading="lazy" decoding="async" />
+                <img src={detailImage} alt={detailImageAlt ?? ''} width="900" height="500" loading="lazy" decoding="async" />
                 <span class="zoom-cue" aria-hidden="true">Inspect</span>
               </button>
             </div>
@@ -62,16 +62,16 @@ const detailCodeHtml = image && snippet ? formatSnippet(snippet) : '';
           {prev && (
             <a href={`/projects/${prev.id}/`}>
               <span class="pager-label">← Previous</span>
-              <span class="pager-title"><em>No. {String(prev.data.number).padStart(2, '0')}</em> {prev.data.title}</span>
+              <span class="pager-title">{prev.data.title}</span>
             </a>
           )}
         </div>
-        <a class="pager-all" href="/#work">All work</a>
+        <a class="pager-all" href={`/#${entry.id}`}>Back to the lake</a>
         <div class="pager-next">
           {next && (
             <a href={`/projects/${next.id}/`}>
               <span class="pager-label">Next →</span>
-              <span class="pager-title"><em>No. {String(next.data.number).padStart(2, '0')}</em> {next.data.title}</span>
+              <span class="pager-title">{next.data.title}</span>
             </a>
           )}
         </div>
@@ -82,5 +82,5 @@ const detailCodeHtml = image && snippet ? formatSnippet(snippet) : '';
 </BaseLayout>
 
 <script>
-  import '../../scripts/motion';
+  import '../../scripts/lightbox';
 </script>

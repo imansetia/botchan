@@ -10,6 +10,7 @@ links:
   - { label: Code, href: 'https://github.com/imansetia/read-the-rotate' }
   - { label: Play demo, href: 'https://imansetia.github.io/read-the-rotate/' }
 image: /art/work-read-the-rotate.jpg
+imageSize: [1200, 900]
 imageAlt: 'Read the Rotate: an LED-style title over a radar with attackers in red, defenders in blue and sites A and B'
 caption: The attract screen, replaying a demo round (made-up data).
 ---

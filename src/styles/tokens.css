@@ -1,21 +1,21 @@
-/* Design tokens — v4 "Turner Island" (November 2026).
-   Colours are taken from the real artworks on the page: Turner's haze, Hiroshige's
-   cartouche red, sumi ink on Meiji paper. One light theme. */
+/* Design tokens — v5 "The Lake" (December 2026).
+   Colours come from Turner's Norham Castle, Sunrise and Kiyochika's lanterns. One light theme. */
 
 :root {
-  --paper: #efe7d3;
-  --paper-deep: #e4d9bf;
-  --mount: #f7f1e3;
-  --mount-edge: #dccfae;
-  --ink: #1d1712;
-  --ink-soft: #5a4f42;
-  --ink-code: #b8ab92;
-  --gold: #a8843a; /* hairlines only */
-  --vermilion: #b5402c; /* hover, focus, the turn dot */
+  --mist: #e3e8ea; /* page ground on the quiet pages */
+  --mist-deep: #d2dade;
+  --mount: #f6f7f4;
+  --mount-edge: #c3ccd2;
+  --ink: #1b2240;
+  --ink-soft: #4a5272;
+  --ink-code: #a9b4cc;
+  --cream: #f3ead2; /* text after dusk */
+  --line: #8a97b5; /* hairlines only */
+  --lamp: #ffd98a;
+  --vermilion: #b0361f; /* hover and focus */
 
-  --font-display: 'Bodoni Moda Variable', Didot, 'Bodoni 72', serif;
-  --font-text: 'EB Garamond', Garamond, Georgia, serif;
-  --font-ja: 'Shippori Mincho', serif;
+  --font-display: 'Reggae One', Georgia, serif;
+  --font-text: 'Zen Kaku Gothic New', system-ui, sans-serif;
   --font-code: ui-monospace, 'Cascadia Mono', Consolas, monospace;
 
   --gutter: clamp(20px, 6vw, 96px);

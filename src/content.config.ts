@@ -12,6 +12,7 @@ const projects = defineCollection({
     links: z.array(z.object({ label: z.string(), href: z.string().url() })).default([]),
     // A screenshot under /public, or a short code snippet for work without a screen.
     image: z.string().optional(),
+    imageSize: z.tuple([z.number(), z.number()]).optional(), // width, height: keeps the page still while it loads
     imageAlt: z.string().optional(),
     snippet: z.string().optional(),
     caption: z.string().optional(),

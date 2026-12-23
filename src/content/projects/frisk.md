@@ -12,6 +12,7 @@ links:
   - { label: Code, href: 'https://github.com/imansetia/frisk' }
   - { label: npm, href: 'https://www.npmjs.com/package/friskr' }
 image: /art/work-frisk.svg
+imageSize: [900, 500]
 imageAlt: 'A Frisk scan of a malicious MCP repository: score 0/100 DANGEROUS, flagging a postinstall remote exec hook, invisible Unicode tag prompt injection in SKILL.md, and a root-level MCP filesystem server'
 snippet: |-
   $ npx friskr scan https://github.com/owner/repo

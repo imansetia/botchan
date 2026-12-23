@@ -1,66 +1,135 @@
 ---
+import '../styles/lake.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import Work from '../components/Work.astro';
 import { getCollection } from 'astro:content';
 
 const projects = (await getCollection('projects', (e) => !e.data.draft)).sort((a, b) => a.data.number - b.data.number);
-const years = [...new Set(projects.map((p) => p.data.date.getFullYear()))].join(', ');
+
+// What each project says and does on the lake. The scene for each one lives in scripts/lake-scene.js.
+const stops: Record<string, { text: string; say: string; actions: [id: string, label: string][]; link: string; linkText: string; side?: string }> = {
+  'rest-in-tabs': {
+    text: 'A browser extension that buries idle tabs. Nothing is lost: wake a stone and the tab comes back.',
+    say: 'Nine tabs are resting.',
+    actions: [['wake', 'Wake a tab']],
+    link: 'Code',
+    linkText: 'Read the code',
+  },
+  'read-the-rotate': {
+    text: 'Five attackers are moving. Call the site before they reach it.',
+    say: 'Watch the red lamps.',
+    actions: [
+      ['ca', 'Call A'],
+      ['cb', 'Call B'],
+    ],
+    link: 'Play demo',
+    linkText: 'Play the real game',
+    side: 'r',
+  },
+  roundtable: {
+    text: 'Agents from different vendors share one board. They never speak to each other, only to the table.',
+    say: 'The table is clear.',
+    actions: [['post', 'Post a task']],
+    link: '',
+    linkText: '',
+  },
+  ratchet: {
+    text: 'The agent says it is done. This wheel only turns when the score really improves.',
+    say: 'Four checks fail. Try the first step.',
+    actions: [['step', 'Try a step']],
+    link: 'Code',
+    linkText: 'Read the code',
+    side: 'r cream',
+  },
+  frisk: {
+    text: 'Hold a lamp to the README before you install. Some of the ink is not meant for you.',
+    say: 'Move the lamp over the paper.',
+    actions: [['sweep', 'Light the whole page']],
+    link: 'Code',
+    linkText: 'Read the code',
+    side: 'cream',
+  },
+  sofar: {
+    text: 'Ask about the book you are reading. It only knows the chapters behind your bookmark. This one is Botchan.',
+    say: 'Chapter 1. Only Kiyo has a name so far.',
+    actions: [['page', 'Read on']],
+    link: 'Code',
+    linkText: 'Read the code',
+    side: 'r cream',
+  },
+  'history-as-graph': {
+    text: 'Every throne, marriage and treaty carries its own dates. Pick a day and see the world as it stood.',
+    say: 'December 1749. One Mataram, under Pakubuwono III.',
+    actions: [['date', 'Move the date']],
+    link: 'Code',
+    linkText: 'Read the code',
+  },  'sixth-seat': {
+    text: 'One more seat in a League of Legends draft room. It shows its evidence, and says so when there is too little.',
+    say: 'Say it has seen 2 games. Too few, so it gives no rate.',
+    actions: [['games', 'Add more games']],
+    link: 'Open the app',
+    linkText: 'Open the app',
+    side: 'r',
+  },
+  sendika: {
+    text: 'A personal AI agent in one small Rust program. It can do a lot, but every command waits for your yes.',
+    say: 'It wants to run a command. May it?',
+    actions: [
+      ['yes', 'Approve'],
+      ['no', 'Refuse'],
+    ],
+    link: 'Code',
+    linkText: 'Read the code',
+  },
+};
+const works = projects.filter((p) => stops[p.id]).map((p) => ({ ...stops[p.id], id: p.id, title: p.data.title, href: p.data.links.find((l) => l.label === stops[p.id].link)?.href }));
 ---
 
 <BaseLayout>
-  <section class="hero" aria-label="Botchan">
-    <img class="still" src="/art/hiroshige-iyo-saijo.jpg" alt="Utagawa Hiroshige, Iyo Province, Saijō, woodblock print, about 1853" width="1100" height="1615" />
-    <Header overlay />
-    <div class="title">
-      <h1>Botchan</h1>
-      <p>A workshop for things that don't exist yet.</p>
-    </div>
-    <p class="tate" lang="ja">おれには青嶋でたくさんだ。<small>夏目漱石『坊っちゃん』</small></p>
-    <p class="caption l"><i>Iyo Province, Saijō</i> — Utagawa Hiroshige, about 1853. Iyo is the province of Matsuyama, where the novel is set.</p>
-    <p class="caption r">On the back: <i>Botchan</i>, its first page in book form, Shun'yōdō, 1907.</p>
-    <button type="button" class="turn" aria-pressed="false" aria-label="Turn print to show the 1907 Botchan page">
-      <span class="track" aria-hidden="true"><span class="dot"></span></span>
-      <span class="turn-label">Drag or click to turn</span>
-    </button>
-  </section>
-
+  <div id="lake" aria-hidden="true"></div>
+  <Header overlay />
+  <nav class="lamps" aria-label="Projects">
+    {works.map((w) => <a href={`#${w.id}`} aria-label={w.title} />)}
+  </nav>
   <main id="main">
-    <section class="chapter" id="work">
-      <div class="inner">
-        <div class="head">
-          <div><span class="num">I.</span><h2>Work</h2></div>
-          <p>{projects.length} projects, {years}.</p>
-        </div>
-        {projects.map((entry) => <Work entry={entry} compact />)}
-      </div>
+    <section class="s low wide">
+      <div class="pin"><div class="t"><h1>This is Botchan.<br />Things get<br />finished here.</h1></div></div>
     </section>
 
-    <section class="chapter" id="about">
-      <div class="inner about">
-        <div><span class="num">II.</span><h2>About</h2></div>
-        <div>
-          <p class="big">Botchan is a one-person workshop for small software that gets finished: a browser extension, a booth game, and tools that keep AI agents honest.</p>
-          <p>The name comes from Natsume Sōseki's 1906 novel, about a hot-headed young man who says what he thinks. Every project here links to its code.</p>
-        </div>
-      </div>
-    </section>
+    {
+      works.map((w, i) => (
+        <section class:list={['s', w.side]} id={w.id}>
+          {i === 0 && <span id="work" />}
+          <div class="pin">
+            <div class="t">
+              <h2 style={`view-transition-name: title-${w.id};`}>{w.title}</h2>
+              <p>{w.text}</p>
+              <p class="say need" role="status">{w.say}</p>
+              <div class="row">
+                {w.actions.map(([id, label]) => (
+                  <button type="button" class="go need" id={id}>{label}</button>
+                ))}
+                <a href={`/projects/${w.id}/`}>How it works</a>
+                {w.href && <a href={w.href}>{w.linkText}</a>}
+              </div>
+            </div>
+          </div>
+        </section>
+      ))
+    }
 
-    <section class="chapter" id="elsewhere">
-      <div class="inner">
-        <span class="num">III.</span>
-        <h2>Elsewhere</h2>
-        <div class="doors">
-          <a href="https://github.com/imansetia">GitHub <small>All code ↗</small></a>
+    <section class="s low end" id="elsewhere">
+      <div class="pin">
+        <div class="t">
+          <h2>All of it is open.</h2>
+          <div class="row"><a class="go" href="https://github.com/imansetia">Open the workshop on GitHub</a></div>
+          <p>The workshop borrows its name from <i>Botchan</i>, the 1906 novel by Natsume Sōseki. Lake: J.M.W. Turner, <i>Norham Castle, Sunrise</i>, about 1845. Lanterns after Kobayashi Kiyochika, <i>Fireworks at Ikenohata</i>, 1881. Both public domain.</p>
         </div>
       </div>
     </section>
   </main>
-  <Footer />
 </BaseLayout>
 
 <script>
-  import '../scripts/hero';
-  import '../scripts/motion';
+  import '../scripts/lake.js';
 </script>
