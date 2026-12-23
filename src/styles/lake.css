@@ -22,7 +22,8 @@ main { position: relative; }
 .t .say { min-height: 3.2em; font-weight: 700; }
 .end .t p { max-width: 38em; font-size: 16px; }
 
-.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; margin-top: 24px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; row-gap: 12px; margin: 24px 0 0 calc(-1 * var(--between)); --between: 26px; } /* margins, not gap: see .bar li in global.css */
+.row > * { margin-left: var(--between); }
 .row a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; }
 .row .go { min-height: 44px; padding: 0 22px; border: 2px solid currentColor; border-radius: 3px 15px 4px 12px; background: none; color: inherit; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
 @media (hover: hover) { /* a tapped button would stay filled on a touch screen */
@@ -52,7 +53,7 @@ main { position: relative; }
   .s h2 { font-size: clamp(40px, 12vw, 88px); font-size: clamp(34px, min(12vw, 6.5svh), 88px); } /* svh, so nothing resizes when the address bar slides away */
   .t p { margin-top: .6em; font-size: 17px; font-size: clamp(16px, 2.65svh, 17px); }
   .t .say { min-height: 3.1em; }
-  .row { gap: 4px 22px; margin-top: 14px; }
+  .row { row-gap: 4px; --between: 22px; margin-top: 14px; }
   .lamps { right: 0; }
 }
 /* A phone on its side: nine lamps are taller than the screen, so scrolling does their job */
@@ -63,7 +64,7 @@ main { position: relative; }
   .s h2 { font-size: 34px; }
   .t p { margin-top: .5em; font-size: 16px; }
   .t .say { min-height: 2.9em; }
-  .row { gap: 4px 18px; margin-top: 8px; }
+  .row { row-gap: 4px; --between: 18px; margin-top: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .lamps, .lamps a::before { transition: none; }

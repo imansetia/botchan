@@ -27,7 +27,8 @@ a:hover, a:focus-visible { color: var(--vermilion); }
 /* ---------- header ---------- */
 .bar { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: 12px max(5vw, 20px); color: var(--fg, var(--ink)); transition: color .5s; }
 .bar.overlay { position: fixed; inset: 0 0 auto; }
-.bar ul { display: flex; gap: clamp(18px, 3vw, 38px); list-style: none; padding: 0; }
+.bar ul { display: flex; list-style: none; padding: 0; }
+.bar li + li { margin-left: clamp(18px, 3vw, 38px); } /* not gap: Safari before iOS 14.5 ignores it in flex rows */
 .bar a, .bar button { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 .bar .mark { font-family: var(--font-display); font-size: 28px; line-height: 1; }
 .bar a:hover, .bar button:hover { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; }
@@ -54,7 +55,8 @@ a:hover, a:focus-visible { color: var(--vermilion); }
 .lede { font-size: 22px; line-height: 1.5; max-width: 26em; }
 .facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 22px; margin-top: 26px; font-size: 17px; }
 .facts dt { color: var(--ink-soft); }
-.links { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 22px; }
+.links { display: flex; flex-wrap: wrap; row-gap: 4px; margin: 22px 0 0 -28px; } /* the negative margin wraps like gap, see .bar li */
+.links > * { margin-left: 28px; }
 .links a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 0; background: linear-gradient(var(--line), var(--line)) 0 calc(100% - 8px) / 100% 1px no-repeat; }
 .links a:hover, .links a:focus-visible { background-image: linear-gradient(var(--vermilion), var(--vermilion)); }
 

@@ -64,7 +64,7 @@ Each stop is 175vh: 75vh of rest with the text pinned, then one screen of travel
 
 A new project needs an entry in `stops` (`src/pages/index.astro`), a place and an action in `lake-scene.js`, an hour, and a camera position in `stop`.
 
-On phones the stops are composed for a screen 844px tall. `aim()` in `lake-scene.js` lifts the water line and steps the camera back when the address bar or a short screen moves the text up, so a new scene should stay about as tall as the others. The oldest Safari checked is iOS 14.2: `cssTarget` in `astro.config.mjs` keeps media queries in the form it reads, and `.at()` must not be used in the scene.
+On phones the stops are composed for a screen 844px tall. `aim()` in `lake-scene.js` lifts the water line and steps the camera back when the address bar or a short screen moves the text up, so a new scene should stay about as tall as the others. The oldest Safari checked is iOS 14.2: `cssTarget` in `astro.config.mjs` keeps media queries in the form it reads, `.at()` must not be used in the scene, and flex rows space their items with margins because `gap` only works in grids there.
 
 ## Motion
 
